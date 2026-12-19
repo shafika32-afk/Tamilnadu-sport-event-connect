@@ -1,0 +1,104 @@
+<html>
+    <head>
+        <body style="background: url('ddl.png') no-repeat center center fixed;
+    background-size:cover;">
+    
+        <title>Cricket</title></head>
+    <body>
+        <h1><center><b>CRICKET</b></center></h1>
+        <h1>
+            This page connects you with the Cricket players
+        </h1>
+        <form>
+  <label for="firstName">First Name:</label>
+  <input type="text" id="firstName" name="firstName">
+  <label for="district">district:</label>
+  <input type="text" id="district" dis="district">
+  <label for="method">Choose a method:</label>
+<select name="method" id="method">
+  <option value="join">join</option>
+  <option value="organize">organize</option>
+</select>
+</form>
+
+    <br><br>
+
+    <button onclick="my()">Submit</button>
+    <div id="result"></div>
+
+    <script>
+
+        function my() {
+
+            var method = document.getElementById("method").value;
+            var district = document.getElementById("district").value.toLowerCase();
+
+            if (method == "join") {
+
+                if (district == "tiruppur") {
+                    document.getElementById("result").innerHTML =
+                    "<h2>Tiruppur Tigers</h2>" +
+                    "<p>District: Tiruppur</p>" +
+                    "<button onclick=\"alert('You selected Tiruppur Tigers')\">Join Team</button>";
+                }
+
+                else if (district == "trichy") {
+                    document.getElementById("result").innerHTML =
+                    "<h2>Trichy Warriors</h2>" +
+                    "<p>District: Trichy</p>" +
+                    "<button onclick=\"alert('You selected Trichy Warriors')\">Join Team</button>";
+                }
+
+                else {
+                    document.getElementById("result").innerHTML =
+                    "<p>No teams found in this district.</p>";
+                }
+
+            }
+
+            else {
+
+                document.getElementById("result").innerHTML =
+                "<h2>Organize a Team</h2>" +
+                "<label>Team Name:</label>" +
+                "<input type='text' id='teamName'>" +
+                "<br><br>" +
+                "<label>District:</label>" +
+                "<input type='text' id='teamDistrict' value='" + district + "'>" +
+                "<br><br>" +
+                "<button onclick='createTeam()'>Create Team</button>";
+
+            }
+
+        }
+
+        function createTeam() {
+
+            var team = document.getElementById("teamName").value;
+            var district = document.getElementById("teamDistrict").value;
+
+            if (team == "" || district == "") {
+
+                alert("Please enter the team name and district");
+
+            }
+
+            else {
+
+                document.getElementById("result").innerHTML =
+                "<h2>Team Created!</h2>" +
+                "<p>Team Name: " + team + "</p>" +
+                "<p>District: " + district + "</p>";
+
+            }
+
+        }
+
+    </script>
+
+    <br><br>
+
+    <a href ="game mates.html">Back to Home</a>
+
+</body>
+</html>
